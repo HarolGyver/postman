@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{base_url}}/cast_members/{{cast_member_id}}"
+method: DELETE
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 204 No Content', function () {
+          pm.response.to.have.status(204);
+      });
+    language: text/javascript
+order: 6000

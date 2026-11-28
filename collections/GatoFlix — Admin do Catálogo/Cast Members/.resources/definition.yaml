@@ -1,0 +1,3 @@
+$kind: collection
+description: Endpoints CRUD e busca paginada de Membros de Elenco (/api/cast_members)
+order: 2500

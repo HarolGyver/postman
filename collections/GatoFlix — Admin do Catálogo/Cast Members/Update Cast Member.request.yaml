@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{base_url}}/cast_members/{{cast_member_id}}"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: text
+  content: |-
+    {
+      "name": "Vin Diesel Updated",
+      "type": "DIRECTOR"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 200 OK', function () {
+          pm.response.to.have.status(200);
+      });
+    language: text/javascript
+order: 5000

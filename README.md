@@ -27,4 +27,4 @@ postman/
    ./gradlew :infrastructure:bootRun --args='--spring.profiles.active=development'
    ```
 5. Execute **Categories → Create Category** primeiro: o script da requisição salva automaticamente o `id` retornado na variável `{{category_id}}`, que já é reutilizada em **Get/Update/Delete Category** e em **Genres → Create Genre (with categories)**.
-6. Da mesma forma, **Create Genre** salva automaticamente o `id` em `{{genre_id}}`.
+6. Da mesma forma, **Create Genre** salva automaticamente o `id` em `{{genre_id}}` e **Create Cast Member** salva automaticamente o `id` em `{{cast_member_id}}`.
