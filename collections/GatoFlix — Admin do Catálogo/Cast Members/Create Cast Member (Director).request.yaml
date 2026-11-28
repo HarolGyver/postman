@@ -8,7 +8,7 @@ body:
   type: text
   content: |-
     {
-      "name": "Quentin Tarantino",
+      "name": "{{$randomFullName}}",
       "type": "DIRECTOR"
     }
 scripts:
