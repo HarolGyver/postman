@@ -1,0 +1,3 @@
+$kind: collection
+description: Endpoints CRUD e busca paginada de Categorias (/api/categories)
+order: 1000

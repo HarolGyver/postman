@@ -1,0 +1,15 @@
+# Use this workspace to collaborate
+workspace:
+  id: 14cfa439-105d-4c41-8ac0-2718d38ec946
+
+localResources:
+  collections:
+    - ../collections/GatoFlix — Admin do Catálogo
+  environments:
+    - ../environments/GatoFlix — Local (Development).environment.yaml
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
+cloudResources:
+  collections:
+    ../collections/GatoFlix — Admin do Catálogo: a7e5c3b1-4d2f-4c8e-9b1a-1f2e3d4c5b6a

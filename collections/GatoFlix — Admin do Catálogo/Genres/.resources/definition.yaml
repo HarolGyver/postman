@@ -1,0 +1,3 @@
+$kind: collection
+description: Endpoints CRUD e busca paginada de Gêneros (/api/genres)
+order: 2000

@@ -1,0 +1,26 @@
+$kind: http-request
+url: "{{base_url}}/genres"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: text
+  content: |-
+    {
+      "name": "Ação",
+      "categories_id": [],
+      "is_active": true
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 201 Created', function () {
+          pm.response.to.have.status(201);
+      });
+      const body = pm.response.json();
+      if (body && body.id) {
+          pm.environment.set('genre_id', body.id);
+      }
+    language: text/javascript
+order: 1000

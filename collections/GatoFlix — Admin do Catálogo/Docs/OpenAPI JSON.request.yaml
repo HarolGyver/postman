@@ -1,0 +1,6 @@
+$kind: http-request
+url: "{{base_url}}/v3/api-docs"
+method: GET
+headers:
+  Accept: application/json
+order: 1000

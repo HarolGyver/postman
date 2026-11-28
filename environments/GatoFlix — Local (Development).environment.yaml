@@ -1,0 +1,8 @@
+name: GatoFlix — Local (Development)
+values:
+  - key: base_url
+    value: 'http://localhost:8080/api'
+  - key: category_id
+    value: ''
+  - key: genre_id
+    value: ''
