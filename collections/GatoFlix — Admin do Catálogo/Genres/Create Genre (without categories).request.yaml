@@ -9,7 +9,9 @@ body:
   content: |-
     {
       "name": "Ação",
-      "categories_id": [],
+      "categories_id": [
+      "{{category_id}}"
+      ],
       "is_active": true
     }
 scripts:
