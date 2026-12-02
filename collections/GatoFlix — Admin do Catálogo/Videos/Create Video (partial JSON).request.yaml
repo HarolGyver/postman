@@ -1,0 +1,39 @@
+$kind: http-request
+url: "{{base_url}}/videos"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: text
+  content: |-
+    {
+      "title": "Clean Architecture na Prática",
+      "description": "Aula completa sobre arquitetura limpa e DDD",
+      "duration": 120.5,
+      "year_launched": 2026,
+      "opened": true,
+      "published": false,
+      "rating": "L",
+      "categories": [
+        "{{category_id}}"
+      ],
+      "genres": [
+        "{{genre_id}}"
+      ],
+      "cast_members": [
+        "{{cast_member_id}}"
+      ]
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 201 Created', function () {
+          pm.response.to.have.status(201);
+      });
+      const body = pm.response.json();
+      if (body && body.id) {
+          pm.environment.set('video_id', body.id);
+      }
+    language: text/javascript
+order: 1000

@@ -1,0 +1,35 @@
+$kind: http-request
+url: "{{base_url}}/videos/{{video_id}}"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: text
+  content: |-
+    {
+      "title": "Clean Architecture na Prática (Atualizado)",
+      "description": "Descrição atualizada do vídeo",
+      "duration": 135.0,
+      "year_launched": 2026,
+      "opened": true,
+      "published": true,
+      "rating": "12",
+      "categories": [
+        "{{category_id}}"
+      ],
+      "genres": [
+        "{{genre_id}}"
+      ],
+      "cast_members": [
+        "{{cast_member_id}}"
+      ]
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 200 OK', function () {
+          pm.response.to.have.status(200);
+      });
+    language: text/javascript
+order: 5000

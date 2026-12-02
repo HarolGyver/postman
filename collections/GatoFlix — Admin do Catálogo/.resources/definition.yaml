@@ -1,2 +1,2 @@
 $kind: collection
-description: Coleção Postman para testar os endpoints da API Admin do Catálogo GatoFlix (Categories e Genres).
+description: Coleção Postman para testar os endpoints da API Admin do Catálogo GatoFlix (Categories, Genres, Cast Members e Videos).

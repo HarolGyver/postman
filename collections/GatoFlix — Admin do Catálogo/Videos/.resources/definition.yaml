@@ -1,0 +1,3 @@
+$kind: collection
+description: Endpoints CRUD, busca paginada e mídias de Vídeos (/api/videos)
+order: 2750

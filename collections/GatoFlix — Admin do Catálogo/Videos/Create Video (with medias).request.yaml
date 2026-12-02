@@ -1,0 +1,65 @@
+$kind: http-request
+url: "{{base_url}}/videos"
+method: POST
+headers:
+  Accept: application/json
+body:
+  type: formdata
+  content:
+    - key: title
+      value: "GatoFlix Full Video"
+      type: text
+    - key: description
+      value: "Vídeo criado com upload multipart de mídias"
+      type: text
+    - key: year_launched
+      value: "2026"
+      type: text
+    - key: duration
+      value: "95.0"
+      type: text
+    - key: opened
+      value: "true"
+      type: text
+    - key: published
+      value: "false"
+      type: text
+    - key: rating
+      value: "L"
+      type: text
+    - key: categories_id
+      value: "{{category_id}}"
+      type: text
+    - key: genres_id
+      value: "{{genre_id}}"
+      type: text
+    - key: cast_members_id
+      value: "{{cast_member_id}}"
+      type: text
+    - key: video_file
+      src: ""
+      type: file
+    - key: trailer_file
+      src: ""
+      type: file
+    - key: banner_file
+      src: ""
+      type: file
+    - key: thumb_file
+      src: ""
+      type: file
+    - key: thumb_half_file
+      src: ""
+      type: file
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 201 Created', function () {
+          pm.response.to.have.status(201);
+      });
+      const body = pm.response.json();
+      if (body && body.id) {
+          pm.environment.set('video_id', body.id);
+      }
+    language: text/javascript
+order: 2000

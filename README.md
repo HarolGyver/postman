@@ -1,30 +1,36 @@
 # Postman — GatoFlix Admin do Catálogo
 
-Arquivos prontos para importação no Postman (fora do repositório Git do projeto).
+Collection e environment sincronizados com o Postman (formato YAML v3) para testar localmente a API **Admin do Catálogo GatoFlix**.
 
 ## Estrutura
 
 ```text
 postman/
 ├── collections/
-│   └── gatoflix-admin-catalogo.postman_collection.json
+│   └── GatoFlix — Admin do Catálogo/
+│       ├── Categories/
+│       ├── Genres/
+│       ├── Cast Members/
+│       ├── Videos/
+│       └── Docs/
 ├── environments/
-│   └── gatoflix-local.postman_environment.json
+│   └── GatoFlix — Local (Development).environment.yaml
 └── README.md
 ```
 
-## Como importar e usar
+## Como usar localmente
 
-1. Abra o **Postman** e clique em **Import**.
-2. Importe os dois arquivos:
-   - `collections/gatoflix-admin-catalogo.postman_collection.json`
-   - `environments/gatoflix-local.postman_environment.json`
-3. No canto superior direito do Postman, selecione o environment **GatoFlix — Local (Development)**.
-4. Garanta que o MySQL e a aplicação estejam rodando localmente:
+1. No Postman, sincronize/importe o workspace local e selecione o environment **GatoFlix — Local (Development)** no canto superior direito.
+2. Suba o MySQL e o RabbitMQ e inicie a aplicação em `admin-do-catalogo-gatoflix`:
    ```bash
    cd ../admin-do-catalogo-gatoflix
    docker compose up -d
-   ./gradlew :infrastructure:bootRun --args='--spring.profiles.active=development'
+   AMQP_ENABLED=true ./gradlew :infrastructure:bootRun --args='--spring.profiles.active=development'
    ```
-5. Execute **Categories → Create Category** primeiro: o script da requisição salva automaticamente o `id` retornado na variável `{{category_id}}`, que já é reutilizada em **Get/Update/Delete Category** e em **Genres → Create Genre (with categories)**.
-6. Da mesma forma, **Create Genre** salva automaticamente o `id` em `{{genre_id}}` e **Create Cast Member** salva automaticamente o `id` em `{{cast_member_id}}`.
+3. Ordem recomendada de execução (os scripts salvam os IDs automaticamente no environment):
+   - **Categories → Create Category** (salva `{{category_id}}`)
+   - **Genres → Create Genre (without categories)** ou **Create Genre (with categories)** (salva `{{genre_id}}`)
+   - **Cast Members → Create Cast Member (Actor/Director)** (salva `{{cast_member_id}}`)
+   - **Videos → Create Video (partial JSON)** ou **Create Video (with medias)** (salva `{{video_id}}`)
+   - **Videos → Upload Media (VIDEO)** — selecione um arquivo em `media_file` para testar o upload e a publicação do evento `video.created` no RabbitMQ (`http://localhost:15672`).
+4. **Docs → OpenAPI JSON** consulta `http://localhost:8080/api/v3/api-docs` (Swagger UI em `http://localhost:8080/api/swagger-ui.html`).
