@@ -1,6 +1,8 @@
 $kind: http-request
-url: "{{base_url}}/videos/{{video_id}}/medias/VIDEO"
+url: "{{base_url}}/videos/{{video_id}}/medias/video"
 method: GET
+headers:
+  Accept: "*/*"
 scripts:
   - type: afterResponse
     code: |-
@@ -8,4 +10,4 @@ scripts:
           pm.response.to.have.status(200);
       });
     language: text/javascript
-order: 7000
+order: 7200

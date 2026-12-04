@@ -1,5 +1,5 @@
 $kind: http-request
-url: "{{base_url}}/videos/{{video_id}}/medias/VIDEO"
+url: "{{base_url}}/videos/{{video_id}}/medias/video"
 method: POST
 headers:
   Accept: application/json

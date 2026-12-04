@@ -32,5 +32,6 @@ postman/
    - **Genres → Create Genre (without categories)** ou **Create Genre (with categories)** (salva `{{genre_id}}`)
    - **Cast Members → Create Cast Member (Actor/Director)** (salva `{{cast_member_id}}`)
    - **Videos → Create Video (partial JSON)** ou **Create Video (with medias)** (salva `{{video_id}}`)
-   - **Videos → Upload Media (VIDEO)** — selecione um arquivo em `media_file` para testar o upload e a publicação do evento `video.created` no RabbitMQ (`http://localhost:15672`).
+   - **Videos → Upload Media (VIDEO / BANNER / THUMBNAIL)** — selecione um arquivo em `media_file` para testar o upload (o upload de `VIDEO` dispara o evento `video.created` no RabbitMQ em `http://localhost:15672`).
+   - **Videos → Get Media (BANNER / THUMBNAIL / VIDEO)** — imagens retornam com `Content-Disposition: inline`, podendo ser visualizadas diretamente na aba **Preview** do Postman ou no navegador.
 4. **Docs → OpenAPI JSON** consulta `http://localhost:8080/api/v3/api-docs` (Swagger UI em `http://localhost:8080/api/swagger-ui.html`).
