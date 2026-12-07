@@ -16,7 +16,7 @@ body:
     - key: username
       value: "{{keycloak_username}}"
     - key: password
-      value: "{{keycloak_password}}"
+      value: "{{vault:keycloak_password}}"
 scripts:
   - type: afterResponse
     code: |-
