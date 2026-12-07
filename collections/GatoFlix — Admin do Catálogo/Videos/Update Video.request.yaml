@@ -1,30 +1,18 @@
 $kind: http-request
-url: "{{base_url}}/videos/{{video_id}}"
+url: "{{base_url}}/videos/98fd324d94d244c3b4a0bac1c2cdcf87/media/thumbnail"
 method: PUT
 headers:
   Content-Type: application/json
   Accept: application/json
 body:
-  type: text
-  content: |-
-    {
-      "title": "Clean Architecture na Prática (Atualizado)",
-      "description": "Descrição atualizada do vídeo",
-      "duration": 135.0,
-      "year_launched": 2026,
-      "opened": true,
-      "published": true,
-      "rating": "12",
-      "categories": [
-        "{{category_id}}"
-      ],
-      "genres": [
-        "{{genre_id}}"
-      ],
-      "cast_members": [
-        "{{cast_member_id}}"
-      ]
-    }
+  type: formdata
+  content:
+    - type: file
+      key: media_file
+      src:
+        - postman-cloud:///1f1efe80-31e8-4920-b957-2df3e108d0d8
+      description: ""
+      disabled: false
 scripts:
   - type: afterResponse
     code: |-

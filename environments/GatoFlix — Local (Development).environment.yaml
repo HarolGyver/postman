@@ -5,13 +5,13 @@ values:
   - key: keycloak_url
     value: 'http://localhost:8081'
   - key: keycloak_realm
-    value: 'gatoflix'
+    value: gatoflix
   - key: keycloak_client_id
-    value: 'gatoflix-admin-api'
+    value: gatoflix-admin-api
   - key: keycloak_username
-    value: 'gemini'
+    value: gemini
   - key: keycloak_password
-    value: ''
+    secret: true
   - key: access_token
     value: ''
   - key: category_id
