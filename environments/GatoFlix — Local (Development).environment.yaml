@@ -2,6 +2,18 @@ name: GatoFlix — Local (Development)
 values:
   - key: base_url
     value: 'http://localhost:8080/api'
+  - key: keycloak_url
+    value: 'http://localhost:8081'
+  - key: keycloak_realm
+    value: 'gatoflix'
+  - key: keycloak_client_id
+    value: 'gatoflix-admin-api'
+  - key: keycloak_username
+    value: 'gemini'
+  - key: keycloak_password
+    value: ''
+  - key: access_token
+    value: ''
   - key: category_id
     value: ''
   - key: genre_id

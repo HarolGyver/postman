@@ -1,0 +1,31 @@
+$kind: http-request
+url: "{{keycloak_url}}/realms/{{keycloak_realm}}/protocol/openid-connect/token"
+method: POST
+auth:
+  type: noauth
+headers:
+  Content-Type: application/x-www-form-urlencoded
+  Accept: application/json
+body:
+  type: urlencoded
+  content:
+    - key: grant_type
+      value: password
+    - key: client_id
+      value: "{{keycloak_client_id}}"
+    - key: username
+      value: "{{keycloak_username}}"
+    - key: password
+      value: "{{keycloak_password}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 200 OK', function () {
+          pm.response.to.have.status(200);
+      });
+      const body = pm.response.json();
+      if (body && body.access_token) {
+          pm.environment.set('access_token', body.access_token);
+      }
+    language: text/javascript
+order: 1000
